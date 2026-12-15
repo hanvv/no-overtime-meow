@@ -42,7 +42,7 @@ function cover(b: RecordBook) {
  <div class="actions">${button("start", icon(1) + " 打卡上班 <b>➜</b>", "primary play")}${button("help", "<b>?</b> 员工手册", "manual")}</div>
  <div class="links">${button("archive", "成就与图鉴")}${button("custom", "同事通讯录")}</div><div class="foot"><span>最高纪录　${b.best ? `第 ${b.best} 波` : "尚未打卡"}　　 准时下班　${b.wins} 次</span><span>无尽纪录　${b.endlessBest} 波　 /　V 1.0.0</span></div></section>`;
 }
-const controls = `<div class="guide"><p><kbd>WASD</kbd> 或 <kbd>方向键</kbd> 走位，装备自动攻击。捡工资涨经验，波末自动收取余款。</p><p><kbd>空格</kbd> 翻滚躲避　 <kbd>E</kbd> 满怨气发疯 6 秒　 <kbd>Esc</kbd> 暂停</p><p>在绿色茶水间回血。避开红色区域、卷王的冲刺和需求单。每波结束用工资买装备，同名升阶，最多带 5 件。</p><p><kbd>Q</kbd> 专属技能。三级装备搭配指定福利自动进化。第 6、12、18 波击退领导过关，无尽模式跨日继续。</p></div>`;
+const controls = `<div class="guide"><p class="touch-guide">手机：左侧摇杆走位，右侧点按翻滚、技能或发疯；顶部可暂停。横屏战斗视野更大。</p><p><kbd>WASD</kbd> 或 <kbd>方向键</kbd> 走位，装备自动攻击。捡工资涨经验，波末自动收取余款。</p><p><kbd>空格</kbd> 翻滚躲避　 <kbd>E</kbd> 满怨气发疯 6 秒　 <kbd>Esc</kbd> 暂停</p><p>在绿色茶水间回血。避开红色区域、卷王的冲刺和需求单。每波结束用工资买装备，同名升阶，最多带 5 件。</p><p><kbd>Q</kbd> 专属技能。三级装备搭配指定福利自动进化。第 6、12、18 波击退领导过关，无尽模式跨日继续。</p></div>`;
 const panel = (title: string, body: string, extra = "") =>
   `<section class="veil"><article class="panel ${extra}"><h2>${title}</h2>${body}</article></section>`;
 function shop(r: Run) {
@@ -64,12 +64,14 @@ function shop(r: Run) {
 }
 function hud(r: Run) {
   return `<div class="hud"><div class="status"><img src="${catsArt[r.config.cat]}" alt=""><div><div class="meter"><i id="hp"></i><b id="health"></b></div><div class="meter fury"><i id="rage"></i><b id="anger"></b></div></div></div>
- <div class="clock"><small>第 ${r.wave + 1} / ${r.config.endless ? "∞" : 18} 波　${waves[r.stage][0]} · ${waves[r.stage][1]}</small><strong id="time"></strong></div><div class="cash"><span id="money"></span>${button("pause", "Ⅱ")}</div>
+ <div class="clock"><small>第 ${r.wave + 1} / ${r.config.endless ? "∞" : 18} 波　${waves[r.stage][0]} · ${waves[r.stage][1]}</small><strong id="time"></strong></div><div class="cash"><span id="money"></span><button data-action="pause" aria-label="暂停">Ⅱ</button></div>
  <div class="belt">${Array.from({ length: 5 }, (_, i) => {
    const g = r.bag[i];
    return `<div>${g ? icon(g.id) + `<b>${r.evolved(g.id) ? "★" : g.rank}</b>` : "＋"}</div>`;
  }).join("")}</div>
- <div class="level"><b id="level"></b><div class="meter"><i id="xp"></i></div></div><div class="keys"><span id="skill"></span><span id="roll"></span><span id="frenzy"></span></div></div>`;
+ <div class="level"><b id="level"></b><div class="meter"><i id="xp"></i></div></div><div class="keys"><span id="skill"></span><span id="roll"></span><span id="frenzy"></span></div>
+ <div class="touch-stick" aria-hidden="true"><span>移动</span><i></i></div>
+ <div class="touch-actions" role="group" aria-label="触屏技能"><button data-touch="roll">翻滚<b id="touch-roll"></b></button><button data-touch="skill">技能<b id="touch-skill"></b></button><button data-touch="rage">发疯<b id="touch-rage"></b></button></div></div>`;
 }
 export function meters(r: Run) {
   const p = r.p;
@@ -111,13 +113,30 @@ export function meters(r: Run) {
         ? "按 E 发疯！"
         : "E · 发疯",
   );
+  set("touch-roll", p.cool ? `${p.cool.toFixed(1)}s` : "就绪");
+  set("touch-skill", p.skill ? `${Math.ceil(p.skill)}s` : "就绪");
+  set(
+    "touch-rage",
+    p.frenzy
+      ? `${p.frenzy.toFixed(1)}s`
+      : p.rage === 100
+        ? "就绪"
+        : `${p.rage}%`,
+  );
+  document
+    .querySelector('[data-touch="rage"]')!
+    .classList.toggle("charged", p.rage === 100);
   document
     .querySelector(".keys")!
     .classList.toggle("ready", p.rage === 100 || p.frenzy > 0);
 }
 export function render(r: Run, b: RecordBook) {
   const phase = r.phase;
+  const scroller = ".sheet, .veil";
+  const scroll =
+    ui.dataset.phase === phase ? ui.querySelector(scroller)?.scrollTop : 0;
   ui.dataset.phase = phase;
+  ui.parentElement!.dataset.screen = phase;
   switch (phase) {
     case "setup":
       ui.innerHTML = setup(b);
@@ -171,6 +190,7 @@ export function render(r: Run, b: RecordBook) {
       );
     }
   }
+  if (scroll) ui.querySelector(scroller)?.scrollTo(0, scroll);
 }
 function escapeHTML(value: string) {
   return value

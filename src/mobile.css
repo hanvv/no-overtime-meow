@@ -1,0 +1,523 @@
+.touch-guide,
+.hud > .touch-stick,
+.hud > .touch-actions {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+    background: #211c29;
+    --safe-top: max(8px, env(safe-area-inset-top));
+    --safe-right: max(10px, env(safe-area-inset-right));
+    --safe-bottom: max(12px, env(safe-area-inset-bottom));
+    --safe-left: max(10px, env(safe-area-inset-left));
+  }
+  #game {
+    width: 1280px;
+    height: 720px;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%) scale(var(--scale));
+    pointer-events: none;
+  }
+  #ui {
+    font-size: 15px;
+  }
+  #ui button {
+    min-height: 44px;
+    font-size: 15px;
+    padding: 6px 10px;
+    border-width: 2px;
+    border-radius: 10px;
+    box-shadow: 0 3px #302531;
+    touch-action: manipulation;
+  }
+  #ui button:hover {
+    transform: none;
+  }
+  #ui button:active {
+    transform: translateY(2px);
+  }
+  .touch-guide {
+    display: block;
+  }
+  .cover,
+  .sheet,
+  .veil {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom)
+      var(--safe-left);
+  }
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 13px;
+  }
+  .cover .brand {
+    position: static;
+    align-self: flex-start;
+    font-size: 13px;
+    letter-spacing: 0;
+    min-height: 44px;
+  }
+  .brand img,
+  .play img {
+    width: 26px;
+  }
+  .brand em,
+  .cover .shadow,
+  .cover .streaks,
+  .cover .float {
+    display: none;
+  }
+  .cover .burst,
+  .cover .dots,
+  .cover .sky,
+  .cover .floor {
+    z-index: -1;
+    pointer-events: none;
+  }
+  .cover .burst {
+    inset: 0;
+  }
+  .cover .sky,
+  .cover .floor {
+    display: none;
+  }
+  .cover .sound {
+    top: var(--safe-top);
+    right: var(--safe-right);
+  }
+  .cover .hero,
+  .cover .logo,
+  .cover .tag,
+  .cover .actions,
+  .cover .links,
+  .cover .foot {
+    position: relative;
+    inset: auto;
+  }
+  .cover .hero {
+    width: clamp(105px, 48vw, 240px);
+    animation: none;
+  }
+  .cover .logo {
+    font-size: clamp(31px, 10vw, 60px);
+    margin-right: 0.46em;
+  }
+  .subtitle {
+    font-size: 12px;
+    padding: 4px 8px;
+    transform: none;
+  }
+  .cover h1 {
+    font-size: 1em;
+    -webkit-text-stroke-width: 0.13em;
+    text-shadow: 2px 4px #f76632;
+  }
+  .cover h1:after {
+    -webkit-text-stroke-width: 1px;
+  }
+  .cover .logo span {
+    font-size: 1.25em;
+    right: -0.32em;
+    bottom: -0.07em;
+    -webkit-text-stroke-width: 0.1em;
+    text-shadow: 1px 4px #302531;
+  }
+  .cover .tag {
+    font-size: 14px;
+    transform: none;
+    letter-spacing: 0;
+  }
+  .cover .actions,
+  .cover .links {
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cover .play {
+    min-width: 0;
+  }
+  .cover .foot {
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 9px;
+    gap: 4px 16px;
+    margin-top: auto;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .foot span + span {
+    font-size: inherit;
+  }
+  .sheet {
+    padding-bottom: calc(var(--safe-bottom) + 8px);
+  }
+  .sheet header,
+  .sheet footer {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .sheet header {
+    padding-bottom: 8px;
+  }
+  .sheet h2 {
+    margin: 0 auto 0 0;
+    font-size: 23px;
+    letter-spacing: 1px;
+  }
+  .sheet small,
+  .sheet footer span {
+    font-size: 13px;
+  }
+  .roster {
+    display: block;
+    height: auto;
+    padding: 10px 0;
+  }
+  .roster aside {
+    margin: 2px 0 12px;
+    padding: 8px 8px 8px 90px;
+    min-height: 98px;
+    transform: none;
+  }
+  .roster aside > img {
+    position: absolute;
+    width: 75px;
+    top: 12px;
+    left: 6px;
+  }
+  .roster .clip,
+  .roster .tagline {
+    display: none;
+  }
+  .roster h3 {
+    font-size: 18px;
+  }
+  .roster aside p {
+    margin: 4px 0;
+    font-size: 13px;
+  }
+  .roster .starter {
+    font-size: 13px;
+    padding-top: 2px;
+  }
+  .starter img {
+    width: 25px;
+  }
+  .ability {
+    padding: 4px;
+  }
+  .label {
+    font-size: 15px;
+  }
+  .label small {
+    display: block;
+    margin: 3px 0 0;
+  }
+  .catgrid,
+  .mapgrid,
+  .difficulty {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .difficulty {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #ui .catgrid button,
+  #ui .mapgrid button,
+  #ui .difficulty button {
+    padding: 4px 2px;
+    font-size: 12px;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .catgrid img {
+    width: min(42px, 100%);
+  }
+  .mapgrid img {
+    height: 32px;
+  }
+  .sheet footer {
+    padding-bottom: 6px;
+  }
+  .sheet footer span {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .sheet nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .sheet nav span {
+    font-size: 12px;
+  }
+  .records,
+  .directory {
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    padding: 0 0 4px;
+    gap: 8px;
+  }
+  .directory {
+    grid-template-columns: 1fr;
+    margin: 10px 0;
+  }
+  .directory label {
+    display: grid;
+    grid-template-columns: 36px 1fr 1fr;
+    gap: 6px;
+  }
+  .directory label img {
+    width: 36px;
+  }
+  .directory strong {
+    grid-column: span 2;
+    width: auto;
+  }
+  .directory input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+    padding: 5px;
+  }
+  .directory input:first-of-type {
+    grid-column: 1 / 3;
+  }
+  .veil {
+    display: flex;
+    align-items: flex-start;
+  }
+  .panel {
+    min-width: 0;
+    width: min(100%, 750px);
+    margin: auto;
+    padding: 12px;
+    border: 3px solid;
+    border-radius: 14px;
+    box-shadow: 0 4px #302531;
+  }
+  .panel h2 {
+    font-size: 25px;
+    margin-bottom: 4px;
+  }
+  .guide {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .row,
+  .inventory {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card {
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+  }
+  .store > .row:not(.ends),
+  [data-phase="upgrade"] .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  [data-phase="upgrade"] .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .card strong {
+    font-size: 16px;
+  }
+  .card p,
+  .store .hint,
+  .card small {
+    font-size: 12px;
+  }
+  .card img {
+    width: 38px;
+  }
+  .wallet {
+    position: static;
+    font-size: 16px;
+  }
+  .stats {
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  .ends span {
+    order: -1;
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  .inventory {
+    margin-top: 14px;
+  }
+  .store .item {
+    width: auto;
+  }
+  .hud .belt,
+  .hud .keys {
+    display: none;
+  }
+  .hud .status,
+  .hud .cash {
+    top: var(--safe-top);
+    gap: 4px;
+  }
+  .hud .status {
+    left: var(--safe-left);
+    padding: 3px;
+    border-width: 2px;
+  }
+  .hud .status img {
+    display: none;
+  }
+  .hud .meter {
+    width: clamp(77px, 22vw, 132px);
+    height: 17px;
+    font-size: 10px;
+    line-height: 13px;
+  }
+  .hud .fury {
+    margin-top: 2px;
+  }
+  .hud .clock {
+    top: var(--safe-top);
+    padding: 2px 5px;
+    border-width: 2px;
+    text-align: center;
+  }
+  .hud .clock small {
+    display: block;
+    font-size: 10px;
+    max-width: 25vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hud .clock strong {
+    font-size: 16px;
+  }
+  .hud .cash {
+    right: var(--safe-right);
+    align-items: flex-start;
+  }
+  .hud .cash > span {
+    border-width: 2px;
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+  .hud .cash button {
+    width: 44px;
+  }
+  .hud .level {
+    bottom: var(--safe-bottom);
+    padding: 3px 6px;
+    font-size: 10px;
+    border-width: 2px;
+  }
+  .hud .level .meter {
+    width: min(21vw, 180px);
+    height: 8px;
+  }
+  .hud > .touch-stick,
+  .hud > .touch-actions {
+    display: flex;
+    bottom: var(--safe-bottom);
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .hud > .touch-stick {
+    justify-content: center;
+    left: var(--safe-left);
+    width: clamp(86px, 26vw, 116px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #fff9e7ad;
+    background: #302531b3;
+    color: #fff9e7;
+  }
+  .touch-stick span {
+    font-size: 11px;
+    transform: translateY(29px);
+  }
+  .touch-stick i {
+    position: absolute;
+    width: 43%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffe797;
+    border: 2px solid #302531;
+    transform: translate(var(--stick-x, 0), var(--stick-y, 0));
+  }
+  .hud > .touch-actions {
+    right: var(--safe-right);
+    gap: 5px;
+  }
+  #ui .touch-actions button {
+    flex-direction: column;
+    gap: 1px;
+    width: clamp(46px, 13vw, 58px);
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff1c3;
+    font-size: 12px;
+    touch-action: none;
+  }
+  #ui .touch-actions button.charged {
+    background: #ff795b;
+  }
+  .touch-actions b {
+    font-weight: 600;
+    font-size: 10px;
+  }
+}
+@media (orientation: portrait) and ((pointer: coarse) or (max-width: 700px)) {
+  #stage[data-screen="battle"] #game,
+  #stage[data-screen="pause"] #game {
+    top: 43%;
+  }
+  .hud .level {
+    bottom: auto;
+    top: calc(var(--safe-top) + 51px);
+  }
+  .hud .level .meter {
+    width: 125px;
+  }
+  .hud > .touch-stick,
+  .hud > .touch-actions {
+    bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  }
+}
+@media (orientation: landscape) and ((pointer: coarse) or (max-width: 700px)) {
+  .cover .hero {
+    width: min(27vw, 120px);
+  }
+  .cover .foot {
+    margin-top: 0;
+  }
+  .store > .row:not(.ends) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sheet {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}

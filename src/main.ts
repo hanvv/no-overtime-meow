@@ -1,5 +1,7 @@
 import Phaser from "phaser";
 import "./style.css";
+import "./mobile.css";
+import { touchControls } from "./touch.ts";
 import { svg } from "./art/draw.ts";
 import { catsArt, enemyArt, itemArt, arena } from "./art/assets.ts";
 import { Run } from "./game.ts";
@@ -50,7 +52,17 @@ const keys = new Set<string>();
 let skill = false,
   roll = false,
   rage = false;
+const touch = touchControls(
+  document.querySelector("#ui")!,
+  () => r.active,
+  (input) => {
+    if (input === "skill") skill = true;
+    if (input === "roll") roll = true;
+    if (input === "rage") rage = true;
+  },
+);
 function drawUI() {
+  touch.reset();
   keys.clear();
   skill = roll = rage = false;
   record(book, r);
@@ -58,6 +70,7 @@ function drawUI() {
   render(r, book);
 }
 function resize() {
+  touch.reset();
   document.body.style.setProperty(
     "--scale",
     String(Math.min(innerWidth / 1280, innerHeight / 720)),
@@ -239,8 +252,8 @@ class Office extends Phaser.Scene {
     const dt = 1 / 60;
     while (this.acc >= dt && r.active) {
       r.step(dt, {
-        x: down("KeyD", "ArrowRight") - down("KeyA", "ArrowLeft"),
-        y: down("KeyS", "ArrowDown") - down("KeyW", "ArrowUp"),
+        x: down("KeyD", "ArrowRight") - down("KeyA", "ArrowLeft") || touch.x,
+        y: down("KeyS", "ArrowDown") - down("KeyW", "ArrowUp") || touch.y,
         roll,
         rage,
         skill,
